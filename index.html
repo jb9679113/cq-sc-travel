@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>青岛·重庆·成都·318国道 12日深度游</title>
+<style>
+  :root {
+    --gold: #c8a96e;
+    --gold-light: #e8d5a8;
+    --dark: #1a1a2e;
+    --dark-2: #16213e;
+    --dark-3: #0f3460;
+    --accent: #e94560;
+    --teal: #06b6d4;
+    --green: #10b981;
+    --purple: #8b5cf6;
+    --orange: #f59e0b;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --card-bg: rgba(255,255,255,0.04);
+    --card-border: rgba(200,169,110,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    line-height: 1.7;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: linear-gradient(135deg, #0f3460 0%, #16213e 40%, #1a1a2e 100%);
+    padding: 64px 24px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 60% 30%, rgba(200,169,110,0.12) 0%, transparent 70%);
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    background: linear-gradient(90deg, var(--gold), #f0c27f);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    font-size: 13px; font-weight: 600; letter-spacing: 4px;
+    text-transform: uppercase; margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #fff 30%, var(--gold-light));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    font-size: 15px; color: var(--text-muted);
+    margin-bottom: 32px;
+  }
+  .hero-stats {
+    display: flex; justify-content: center; gap: 32px; flex-wrap: wrap;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat-num {
+    font-size: 28px; font-weight: 800;
+    background: linear-gradient(135deg, var(--gold), #f0c27f);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .stat-label { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  /* ─── ROUTE MAP BAR ─── */
+  .route-bar {
+    background: rgba(15,52,96,0.6);
+    border-top: 1px solid var(--card-border);
+    border-bottom: 1px solid var(--card-border);
+    padding: 20px 24px;
+    display: flex; align-items: center; justify-content: center;
+    gap: 0; flex-wrap: wrap; overflow-x: auto;
+  }
+  .route-city {
+    display: flex; align-items: center; gap: 0;
+    white-space: nowrap;
+  }
+  .city-tag {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    padding: 6px 12px; border-radius: 20px;
+    font-size: 13px; font-weight: 600; color: var(--gold);
+  }
+  .route-arrow {
+    color: var(--text-muted); padding: 0 6px; font-size: 14px;
+  }
+
+  /* ─── MAIN LAYOUT ─── */
+  .container {
+    max-width: 900px; margin: 0 auto; padding: 40px 20px;
+  }
+
+  /* ─── SECTION HEADER ─── */
+  .section-header {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 24px; margin-top: 48px;
+  }
+  .section-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-size: 20px; font-weight: 700; color: #fff;
+  }
+  .section-header p {
+    font-size: 13px; color: var(--text-muted); margin-top: 2px;
+  }
+
+  /* ─── INFO CARDS ─── */
+  .info-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px; margin-bottom: 32px;
+  }
+  .info-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px; padding: 20px;
+  }
+  .info-card-title {
+    font-size: 11px; font-weight: 700; letter-spacing: 2px;
+    color: var(--gold); text-transform: uppercase; margin-bottom: 12px;
+  }
+  .info-row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 14px;
+  }
+  .info-row:last-child { border-bottom: none; }
+  .info-label { color: var(--text-muted); }
+  .info-value { font-weight: 600; color: #fff; text-align: right; }
+  .info-value.gold { color: var(--gold); }
+  .info-value.teal { color: var(--teal); }
+
+  /* ─── FLIGHT TABLE ─── */
+  .table-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px; overflow: hidden; margin-bottom: 32px;
+  }
+  .table-card table { width: 100%; border-collapse: collapse; }
+  .table-card th {
+    background: rgba(200,169,110,0.1);
+    padding: 12px 16px; text-align: left;
+    font-size: 12px; font-weight: 700; letter-spacing: 1px;
+    color: var(--gold); text-transform: uppercase;
+  }
+  .table-card td {
+    padding: 12px 16px; font-size: 14px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    color: var(--text);
+  }
+  .table-card tr:hover td { background: rgba(255,255,255,0.03); }
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 20px;
+    font-size: 11px; font-weight: 600;
+  }
+  .badge-gold { background: rgba(200,169,110,0.2); color: var(--gold); }
+  .badge-green { background: rgba(16,185,129,0.2); color: var(--green); }
+  .badge-teal { background: rgba(6,182,212,0.2); color: var(--teal); }
+
+  /* ─── DAY CARDS ─── */
+  .day-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 24px;
+    transition: border-color 0.2s;
+  }
+  .day-card:hover { border-color: rgba(200,169,110,0.4); }
+
+  .day-header {
+    display: flex; align-items: center; gap: 16px;
+    padding: 20px 24px;
+    background: linear-gradient(135deg, rgba(15,52,96,0.8), rgba(22,33,62,0.8));
+    border-bottom: 1px solid var(--card-border);
+  }
+  .day-num {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    font-size: 9px; font-weight: 700; letter-spacing: 1px;
+    color: var(--dark); flex-shrink: 0;
+    text-transform: uppercase;
+  }
+  .day-num-inner { font-size: 20px; font-weight: 900; line-height: 1; }
+
+  .day-title { flex: 1; }
+  .day-title h3 { font-size: 17px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .day-meta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .day-chip {
+    display: flex; align-items: center; gap: 5px;
+    font-size: 12px; color: var(--text-muted);
+  }
+  .day-chip .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .day-body { padding: 24px; }
+
+  /* ─── TIMELINE ─── */
+  .timeline { position: relative; }
+  .timeline::before {
+    content: ''; position: absolute; left: 22px; top: 8px; bottom: 8px;
+    width: 2px; background: linear-gradient(to bottom, var(--gold), rgba(200,169,110,0.1));
+    border-radius: 1px;
+  }
+  .timeline-item {
+    display: flex; gap: 16px; margin-bottom: 20px; position: relative;
+  }
+  .timeline-item:last-child { margin-bottom: 0; }
+  .t-time {
+    width: 46px; flex-shrink: 0; padding-top: 2px;
+  }
+  .t-dot {
+    width: 12px; height: 12px; border-radius: 50%;
+    border: 2px solid; flex-shrink: 0;
+    margin-top: 4px; z-index: 1;
+    background: var(--dark);
+    position: relative; left: 17px;
+  }
+  .t-time-label {
+    font-size: 11px; font-weight: 700; color: var(--gold);
+    white-space: nowrap;
+  }
+  .t-content { flex: 1; }
+  .t-title {
+    font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 4px;
+  }
+  .t-desc {
+    font-size: 13px; color: var(--text-muted); line-height: 1.6;
+  }
+  .t-tip {
+    display: inline-flex; align-items: center; gap: 4px;
+    margin-top: 6px; padding: 4px 10px; border-radius: 6px;
+    font-size: 12px; font-weight: 500;
+  }
+  .t-tip-food { background: rgba(245,158,11,0.15); color: #fbbf24; }
+  .t-tip-warn { background: rgba(239,68,68,0.15); color: #f87171; }
+  .t-tip-info { background: rgba(6,182,212,0.15); color: var(--teal); }
+  .t-tip-hotel { background: rgba(139,92,246,0.15); color: #a78bfa; }
+
+  /* color variants */
+  .dc-chongqing { background: linear-gradient(135deg, #e94560, #c41e3a); }
+  .dc-chengdu { background: linear-gradient(135deg, #10b981, #059669); }
+  .dc-318 { background: linear-gradient(135deg, #f59e0b, #d97706); }
+  .dc-yading { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+  .dc-return { background: linear-gradient(135deg, #06b6d4, #0891b2); }
+
+  .dot-red { border-color: var(--accent); }
+  .dot-green { border-color: var(--green); }
+  .dot-gold { border-color: var(--gold); }
+  .dot-purple { border-color: var(--purple); }
+  .dot-teal { border-color: var(--teal); }
+  .dot-orange { border-color: var(--orange); }
+
+  /* ─── ALTITUDE BADGE ─── */
+  .alt-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: rgba(139,92,246,0.2); color: #c4b5fd;
+    padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 600;
+    margin-left: 8px;
+  }
+
+  /* ─── COST TABLE ─── */
+  .cost-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px; margin-bottom: 16px;
+  }
+  .cost-item {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; padding: 16px;
+  }
+  .cost-cat { font-size: 11px; color: var(--text-muted); margin-bottom: 6px; }
+  .cost-amt { font-size: 22px; font-weight: 800; color: var(--gold); }
+  .cost-detail { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+  .cost-total {
+    background: linear-gradient(135deg, rgba(200,169,110,0.15), rgba(200,169,110,0.05));
+    border: 1px solid rgba(200,169,110,0.3);
+    border-radius: 12px; padding: 20px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .cost-total-label { font-size: 15px; font-weight: 700; }
+  .cost-total-amt { font-size: 32px; font-weight: 900; color: var(--gold); }
+
+  /* ─── TIPS ─── */
+  .tips-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .tip-card {
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    border-radius: 16px; padding: 20px;
+  }
+  .tip-icon { font-size: 28px; margin-bottom: 10px; }
+  .tip-title { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+  .tip-text { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+  /* ─── DIVIDER ─── */
+  .phase-divider {
+    display: flex; align-items: center; gap: 12px;
+    margin: 40px 0 24px;
+  }
+  .phase-line { flex: 1; height: 1px; background: var(--card-border); }
+  .phase-label {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(200,169,110,0.1); border: 1px solid var(--card-border);
+    border-radius: 20px; padding: 6px 16px;
+    font-size: 12px; font-weight: 700; color: var(--gold); letter-spacing: 1px;
+  }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    background: var(--dark-2); border-top: 1px solid var(--card-border);
+    padding: 32px 24px; text-align: center;
+    color: var(--text-muted); font-size: 13px;
+  }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 24px; }
+    .day-header { padding: 16px; }
+    .day-body { padding: 16px; }
+    .timeline::before { left: 16px; }
+    .t-dot { left: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">2026 · 深度旅行规划</div>
+  <h1>青岛 · 重庆 · 成都 · 318国道</h1>
+  <p class="hero-sub">6月9日 — 6月20日 · 12天11夜 · 川渝深度游 + 川藏南线精华段</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">12</div><div class="stat-label">天数</div></div>
+    <div class="stat"><div class="stat-num">2500+</div><div class="stat-label">公里里程</div></div>
+    <div class="stat"><div class="stat-num">4700</div><div class="stat-label">最高海拔(m)</div></div>
+    <div class="stat"><div class="stat-num">21013</div><div class="stat-label">预估总费用(元)</div></div>
+  </div>
+</div>
+
+<!-- ROUTE BAR -->
+<div class="route-bar">
+  <div class="route-city"><span class="city-tag">青岛</span><span class="route-arrow">✈</span></div>
+  <div class="route-city"><span class="city-tag">重庆</span><span class="route-arrow">→</span></div>
+  <div class="route-city"><span class="city-tag">成都</span><span class="route-arrow">→</span></div>
+  <div class="route-city"><span class="city-tag">雅安</span><span class="route-arrow">→</span></div>
+  <div class="route-city"><span class="city-tag">康定</span><span class="route-arrow">→</span></div>
+  <div class="route-city"><span class="city-tag">新都桥</span><span class="route-arrow">→</span></div>
+  <div class="route-city"><span class="city-tag">理塘</span><span class="route-arrow">→</span></div>
+  <div class="route-city"><span class="city-tag">稻城亚丁</span><span class="route-arrow">→</span></div>
+  <div class="route-city"><span class="city-tag">塔公</span><span class="route-arrow">→</span></div>
+  <div class="route-city"><span class="city-tag">丹巴</span><span class="route-arrow">→</span></div>
+  <div class="route-city"><span class="city-tag">四姑娘山</span><span class="route-arrow">✈</span></div>
+  <div class="route-city"><span class="city-tag">成都返程</span></div>
+</div>
+
+<div class="container">
+
+  <!-- 航班信息 -->
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(233,69,96,0.15);">✈️</div>
+    <div>
+      <h2>航班信息</h2>
+      <p>青岛 → 重庆 · 2026年6月9日 · 建议提前预订</p>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th>航空公司</th>
+          <th>航班号</th>
+          <th>起飞</th>
+          <th>抵达</th>
+          <th>推荐理由</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>山东航空</td>
+          <td><span class="badge badge-gold">SC4761</span></td>
+          <td>07:25</td>
+          <td>10:20</td>
+          <td><span class="badge badge-green">推荐首选</span> 准点率高，抵达早</td>
+        </tr>
+        <tr>
+          <td>西部航空</td>
+          <td><span class="badge badge-teal">PN6232</span></td>
+          <td>09:25</td>
+          <td>12:15</td>
+          <td>性价比高，时间适中</td>
+        </tr>
+        <tr>
+          <td>厦门航空</td>
+          <td>MF8447</td>
+          <td>13:10</td>
+          <td>16:05</td>
+          <td>不愿早起的备选方案</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 酒店概览 -->
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(139,92,246,0.15);">🏨</div>
+    <div>
+      <h2>住宿规划概览</h2>
+      <p>全程 11 晚 · 重庆 2 晚 + 318沿线 9 晚（成都仅作取/还车中转，不住宿）</p>
+    </div>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="info-card-title">🏙️ 重庆（2晚）</div>
+      <div class="info-row"><span class="info-label">首选</span><span class="info-value">观音桥假日酒店</span></div>
+      <div class="info-row"><span class="info-label">备选</span><span class="info-value">漫心酒店观音桥店</span></div>
+      <div class="info-row"><span class="info-label">参考价</span><span class="info-value gold">350–600元/晚</span></div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-title">🚗 成都（取/还车，不住宿）</div>
+      <div class="info-row"><span class="info-label">D3取车</span><span class="info-value teal">成都东站停车场</span></div>
+      <div class="info-row"><span class="info-label">D12还车</span><span class="info-value teal">成都东站/双流机场</span></div>
+      <div class="info-row"><span class="info-label">优势</span><span class="info-value gold">同取同还，无异地费</span></div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-title">🏔️ 318沿线（7晚）</div>
+      <div class="info-row"><span class="info-label">新都桥</span><span class="info-value teal">摄影主题酒店</span></div>
+      <div class="info-row"><span class="info-label">稻城</span><span class="info-value teal">智选假日/全季</span></div>
+      <div class="info-row"><span class="info-label">参考价</span><span class="info-value gold">250–600元/晚</span></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       PHASE 1：重庆
+       ══════════════════════════════ -->
+  <div class="phase-divider">
+    <div class="phase-line"></div>
+    <div class="phase-label">🔥 第一阶段 · 重庆 2天</div>
+    <div class="phase-line"></div>
+  </div>
+
+  <!-- D1 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-num dc-chongqing"><div class="day-num-inner">D1</div>DAY</div>
+      <div class="day-title">
+        <h3>青岛飞重庆 · 洪崖洞夜游</h3>
+        <div class="day-meta">
+          <span class="day-chip"><span class="dot" style="background:#e94560;"></span>6月9日 周二</span>
+          <span class="day-chip"><span class="dot" style="background:#94a3b8;"></span>重庆市区</span>
+          <span class="day-chip"><span class="dot" style="background:#8b5cf6;"></span>入住观音桥</span>
+        </div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-gold" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">06:00</div>
+            <div class="t-title">出发前往青岛胶东国际机场</div>
+            <div class="t-desc">建议提前90分钟到达机场，完成值机和安检手续。</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-red" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">07:25</div>
+            <div class="t-title">SC4761 起飞 → 10:20 抵达重庆江北机场</div>
+            <div class="t-desc">飞行时间约2小时50分钟，全程直飞无中转。落地后前往行李转盘取行李。</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-teal" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">10:30</div>
+            <div class="t-title">乘地铁/机场大巴前往观音桥</div>
+            <div class="t-desc">重庆江北机场→乘轨道交通10号线→红土地换乘6号线→观音桥站，全程约50分钟，票价约6元。或乘机场大巴至观音桥，约45分钟，约20元。<strong>本次不在重庆租车，将于D3在成都东站取车。</strong></div>
+            <div class="t-tip t-tip-info">💡 无需租车，轻装入城，两天重庆游完全够用地铁/步行</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-gold" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">11:30</div>
+            <div class="t-title">驾车前往观音桥商圈，办理酒店入住</div>
+            <div class="t-desc">乘地铁或机场大巴约40–50分钟。行李寄存或直接入住，稍作休整。</div>
+            <div class="t-tip t-tip-hotel">🏨 推荐：重庆观音桥假日酒店 | 参考价450–600元/晚</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-orange" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">12:30</div>
+            <div class="t-title">午餐：观音桥商圈</div>
+            <div class="t-desc">推荐【李记串串】或【周师兄大桥头火锅】，体验正宗重庆麻辣味道。</div>
+            <div class="t-tip t-tip-food">🍢 人均消费约60–100元，排队高峰请耐心等候</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-teal" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">14:00</div>
+            <div class="t-title">李子坝轻轨站——轻轨穿楼奇观</div>
+            <div class="t-desc">亲眼目睹2号线轻轨穿越居民楼，是重庆最标志性的城市奇景之一。最佳拍摄点在马路对面的观景台，可拍到完整穿楼画面。</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-teal" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">15:30</div>
+            <div class="t-title">鹅岭二厂文创园</div>
+            <div class="t-desc">原重庆第二印制厂改造的文创园区，可俯瞰两江交汇，穿越廊桥欣赏老重庆山城风貌。咖啡厅、书店、创意小店丰富，适合慢逛。</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-red" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">18:00</div>
+            <div class="t-title">洪崖洞夜景</div>
+            <div class="t-desc">重庆最具代表性的夜景打卡地。建议从对面的千厮门大桥或滨江路取景，拍摄整栋吊脚楼灯光全景；傍晚天色蓝紫时分（约18:30–19:00）光线最佳。</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-orange" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">20:00</div>
+            <div class="t-title">晚餐：防空洞火锅</div>
+            <div class="t-desc">重庆特色防空洞改造的火锅店，夏日凉爽、氛围独特。推荐【较场口天地老火锅】等知名防空洞火锅，提前电话预约座位。</div>
+            <div class="t-tip t-tip-food">🌶️ 重庆火锅以麻辣著称，初次尝试可选鸳鸯锅</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- D2 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-num dc-chongqing"><div class="day-num-inner">D2</div>DAY</div>
+      <div class="day-title">
+        <h3>磁器口 · 白公馆 · 南山夜景</h3>
+        <div class="day-meta">
+          <span class="day-chip"><span class="dot" style="background:#e94560;"></span>6月10日 周三</span>
+          <span class="day-chip"><span class="dot" style="background:#94a3b8;"></span>重庆全日游</span>
+          <span class="day-chip"><span class="dot" style="background:#8b5cf6;"></span>连住观音桥</span>
+        </div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-gold" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">08:00</div>
+            <div class="t-title">酒店早餐</div>
+            <div class="t-desc">享用酒店早餐，为全天行程补充体力。</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-teal" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">09:00</div>
+            <div class="t-title">磁器口古镇（晨游避人潮）</div>
+            <div class="t-desc">清晨人少是游磁器口的最佳时机。沿青石板路探索老重庆生活，感受明清风格建筑群，参观古镇茶馆，体验本地居民的生活气息。重点：宝轮寺、古镇老街。</div>
+            <div class="t-tip t-tip-info">📸 早晨光线柔和，适合拍摄古镇建筑与街巷</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-orange" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">10:30</div>
+            <div class="t-title">磁器口小吃早茶</div>
+            <div class="t-desc">品尝古镇特色小吃：麻花、毛血旺、陈麻花等，顺便在茶馆喝一壶盖碗茶，体验老重庆慢生活。</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-red" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">11:30</div>
+            <div class="t-title">白公馆 / 渣滓洞（需提前预约）</div>
+            <div class="t-desc">全国重要红色教育基地。白公馆是关押政治犯的旧址，渣滓洞保存着《红岩》原著故事发生地。两处相距约1公里，参观约2小时。<br><strong>⚠️ 务必提前在官方渠道预约免费门票（旺季名额紧张）。</strong></div>
+            <div class="t-tip t-tip-warn">⚠️ 每日参观名额有限，请至少提前3天预约</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-orange" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">14:00</div>
+            <div class="t-title">午餐：磁器口特色小吃</div>
+            <div class="t-desc">午餐就在磁器口古镇附近解决，古镇内众多特色小吃摊位和川菜餐厅，推荐就近选择。</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-teal" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">15:00</div>
+            <div class="t-title">驾车上南山 · 南山一棵树观景台</div>
+            <div class="t-desc">驾车约40分钟上南山，抵达"一棵树"观景台，可将重庆主城区全貌尽收眼底。傍晚（约17:30–18:30）是拍摄夕阳与城市轮廓的黄金时段，同时可远望两江交汇。</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-teal" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">18:00</div>
+            <div class="t-title">南滨路散步 · 欣赏江岸夜色</div>
+            <div class="t-desc">下山后沿南滨路漫步，对岸洪崖洞与渝中半岛万家灯火倒映江面，夜景绝佳。</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-orange" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">19:30</div>
+            <div class="t-title">晚餐：【渝信川菜】</div>
+            <div class="t-desc">重庆知名老牌川菜馆，招牌菜有回锅肉、水煮鱼、夫妻肺片等地道川渝家常菜，相比火锅更适合细品本地风味。人均约60–100元。</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       D3 TRANSITION：重庆高铁→成都取车→川西
+       ══════════════════════════════ -->
+  <div class="phase-divider">
+    <div class="phase-line"></div>
+    <div class="phase-label">🚄 过渡日 · 重庆→成都东站取车→直奔川西</div>
+    <div class="phase-line"></div>
+  </div>
+
+  <!-- D3 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-num dc-chengdu"><div class="day-num-inner">D3</div>DAY</div>
+      <div class="day-title">
+        <h3>重庆高铁→成都东站取车→直奔康定</h3>
+        <div class="day-meta">
+          <span class="day-chip"><span class="dot" style="background:#10b981;"></span>6月11日 周四</span>
+          <span class="day-chip"><span class="dot" style="background:#94a3b8;"></span>成都东站取车·不游成都</span>
+          <span class="day-chip"><span class="dot" style="background:#8b5cf6;"></span>宿康定（海拔2560m）</span>
+        </div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-gold" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">07:00</div>
+            <div class="t-title">酒店早餐后退房，拖行李步行或打车至重庆高铁站</div>
+            <div class="t-desc">重庆北站或沙坪坝站均有成渝高铁班次，建议乘坐07:30前后的班次，约90分钟即可抵达成都东站（约9:00–9:30到达）。提前在12306 App或微信小程序购票。</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-teal" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">09:30</div>
+            <div class="t-title">抵达成都东站 · 直接前往停车场取车</div>
+            <div class="t-desc">出站后前往成都东站地下停车场或附近的神州/一嗨/携程租车门店提取预订SUV。核查车况、验车拍照、购买不计免赔险，预计耗时30–45分钟。<strong>全程不进入成都市区，取车后直接上高速。</strong></div>
+            <div class="t-tip t-tip-info">🚗 成都取还车，同城无异地费！取车后先加满油，高德/百度离线地图提前下载</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-orange" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">10:30</div>
+            <div class="t-title">出发！成都东→G5高速→雅安→泸定</div>
+            <div class="t-desc">驾车上G5成雅高速，约1.5小时到达雅安，随后接G4218经二郎山隧道进入川西高原。里程约270公里，全程约4.5小时（含中途停靠）。</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-teal" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">12:30</div>
+            <div class="t-title">午餐：泸定县城简餐</div>
+            <div class="t-desc">路边川菜简餐，注意高原初期饮食宜清淡，不宜过饱过油腻。可顺道快速参观泸定桥（约15–20分钟）。</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-green" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">15:00</div>
+            <div class="t-title">抵达康定 · 情歌故乡初体验</div>
+            <div class="t-desc">《康定情歌》发源地，海拔约2560m。由于成都不作停留，今天有充裕的时间在康定慢下来：喝一碗酥油茶，漫步折多河畔，傍晚游览安觉寺，感受藏城氛围，适应海拔高度。</div>
+            <div class="t-tip t-tip-info">⛽ 康定务必加满油，此后加油站逐渐稀少</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-orange" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">19:00</div>
+            <div class="t-title">晚餐：康定藏餐馆</div>
+            <div class="t-desc">品尝牦牛肉、酥油茶等康区特色美食，高原第一夜宜清淡，不宜大量饮酒。早睡保证休息，有效预防高原反应。</div>
+            <div class="t-tip t-tip-hotel">🏨 推荐：康定情歌酒店/雅马逊酒店 | 参考价350–500元/晚</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-gold" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">21:00</div>
+            <div class="t-title">整理高原出行物资 · 早休息</div>
+            <div class="t-desc">检查高反药（红景天）、氧气瓶、保暖衣物、防晒用品、雨具等是否备齐。高原第一夜请尽量22:00前入睡。</div>
+            <div class="t-tip t-tip-warn">💊 如未提前服用红景天，今晚立即开始服用</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       PHASE 3：318国道
+       ══════════════════════════════ -->
+  <div class="phase-divider">
+    <div class="phase-line"></div>
+    <div class="phase-label">🏔️ 第三阶段 · 318国道川藏南线精华 9天</div>
+    <div class="phase-line"></div>
+  </div>
+
+  <!-- D4 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-num dc-318"><div class="day-num-inner">D4</div>DAY</div>
+      <div class="day-title">
+        <h3>康定 → 折多山 → 新都桥 · 摄影天堂</h3>
+        <div class="day-meta">
+          <span class="day-chip"><span class="dot" style="background:#f59e0b;"></span>6月12日 周五</span>
+          <span class="day-chip"><span class="dot" style="background:#94a3b8;"></span>约120km · G318</span>
+          <span class="day-chip"><span class="dot" style="background:#f59e0b;"></span>驾驶约3小时</span>
+        </div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-gold" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">08:00</div>
+            <div class="t-title">酒店早餐，出发前往折多山</div>
+            <div class="t-desc">今日路程轻松，从康定出发约1小时到折多山垭口，下午可从容抵达新都桥拍摄夕阳。出发前检查胎压和油量。</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-purple" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">16:30</div>
+            <div class="t-title">折多山垭口 <span class="alt-badge">▲ 4298m</span></div>
+            <div class="t-desc">318国道著名的"折多山"，被称为"康巴第一关"。垭口视野开阔，可俯瞰连绵雪山与无尽公路。垭口风大温低，注意增添衣物。<br><strong>注意：</strong>下车活动时请放缓动作，初次上高原者可能感到轻微头晕。</div>
+            <div class="t-tip t-tip-warn">⚠️ 高原反应敏感者请在车内休息，下车活动不超过15分钟</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-gold" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">18:00</div>
+            <div class="t-title">抵达新都桥 · 办理入住</div>
+            <div class="t-desc">新都桥被称为"摄影天堂"，海拔约3460m。入住摄影主题酒店，简单整理休息，为傍晚拍摄做准备。</div>
+            <div class="t-tip t-tip-hotel">🏨 推荐：新都桥摄影主题酒店 | 参考价300–450元/晚</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-orange" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">18:30</div>
+            <div class="t-title">新都桥夕阳摄影黄金时段</div>
+            <div class="t-desc">漫步318国道两侧田野，白杨树成排、溪流潺潺、牦牛悠闲吃草，远处雪山映照金色余晖。建议步行至公路边取景，光线条件极佳。</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-orange" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">19:30</div>
+            <div class="t-title">晚餐：【玛拉亚藏餐】（康定风味）</div>
+            <div class="t-desc">牦牛肉火锅、酥油茶、青稞酒、糌粑等藏族特色美食。高原初夜宜早睡，保证充足睡眠有助于身体适应高海拔。</div>
+            <div class="t-tip t-tip-warn">💤 高原第一夜请尽量22:00前入睡，避免剧烈活动</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- D5 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-num dc-318"><div class="day-num-inner">D5</div>DAY</div>
+      <div class="day-title">
+        <h3>新都桥 → 雅江 → 理塘 · 世界高城首夜</h3>
+        <div class="day-meta">
+          <span class="day-chip"><span class="dot" style="background:#f59e0b;"></span>6月13日 周六</span>
+          <span class="day-chip"><span class="dot" style="background:#94a3b8;"></span>约220km · G318</span>
+          <span class="day-chip"><span class="dot" style="background:#f59e0b;"></span>驾驶约5小时</span>
+        </div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-gold" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">07:30</div>
+            <div class="t-title">早餐后出发，今日终点：理塘</div>
+            <div class="t-desc">新都桥出发经雅江，沿G318翻越卡子拉山，抵达世界高城理塘（海拔4014m）。里程约220km，山路约5小时。尽早出发，到达后有时间深度游览。</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-purple" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">09:00</div>
+            <div class="t-title">高尔寺山观景台 <span class="alt-badge">▲ 4412m</span></div>
+            <div class="t-desc">离开新都桥后30分钟即可抵达。天气晴朗时可拍到极美的雪山草地全景，路边经幡飘飘，藏区风情浓郁。停留约20分钟拍照。</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-teal" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">10:00</div>
+            <div class="t-title">雅江县 · 稍作休整补给</div>
+            <div class="t-desc">雅江县城沿雅砻江而建，是重要补给点。建议在此加油，购买干粮和饮水备用。</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-orange" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">12:30</div>
+            <div class="t-title">午餐：理塘县城</div>
+            <div class="t-desc">理塘号称"世界高城"，平均海拔4014m。在县城内选择川菜或藏餐简单用餐，不宜过多。</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-purple" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">13:30</div>
+            <div class="t-title">剪子弯山 · 天路十八弯 <span class="alt-badge">▲ 4659m</span></div>
+            <div class="t-desc">连续S形盘山公路从山谷盘旋而上，从观景台向下俯瞰时，蜿蜒公路层叠排列，如蛟龙入云，被誉为川西最壮观的公路景观之一。停留约30分钟。</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-teal" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">15:00</div>
+            <div class="t-title">海子山湿地 <span class="alt-badge">▲ 4685m</span></div>
+            <div class="t-desc">中国最大的古冰体遗迹，高原丘陵间分布着1145个大小湖泊（海子），在阳光下蓝宝石般闪烁。注意此处海拔极高，下车活动宜慢。</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-gold" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">17:30</div>
+            <div class="t-title">抵达稻城 / 香格里拉镇 · 办理入住</div>
+            <div class="t-desc">海拔约3727m。入住智选假日套房或全季酒店，房间有氧气供应设施，有助于高原适应。</div>
+            <div class="t-tip t-tip-hotel">🏨 推荐：稻城亚丁智选假日套房酒店 | 参考价400–600元/晚</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-orange" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">19:00</div>
+            <div class="t-title">晚餐：当地藏餐馆</div>
+            <div class="t-desc">品尝稻城特色藏餐，推荐牦牛肉、藏式粥、青稞饼。晚餐后尽早休息，为明天长线徒步蓄积体力。</div>
+            <div class="t-tip t-tip-warn">💊 睡前可吸氧10–15分钟，有助于睡眠质量</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- D6 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-num dc-yading"><div class="day-num-inner">D6</div>DAY</div>
+      <div class="day-title">
+        <h3>稻城亚丁景区 · 长线徒步（牛奶海 / 五色海）</h3>
+        <div class="day-meta">
+          <span class="day-chip"><span class="dot" style="background:#8b5cf6;"></span>6月14日 周日</span>
+          <span class="day-chip"><span class="dot" style="background:#8b5cf6;"></span>亚丁景区全天</span>
+          <span class="day-chip"><span class="dot" style="background:#8b5cf6;"></span>最高 ▲ 4700m</span>
+        </div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-gold" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">06:30</div>
+            <div class="t-title">早餐，准备徒步装备</div>
+            <div class="t-desc">穿戴防寒保暖衣物（冲锋衣必备），背包装好干粮、饮水（至少2L）、氧气瓶、防晒霜、雨衣。景区内不建议购买食物，自备最佳。</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-purple" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">07:30</div>
+            <div class="t-title">驾车前往亚丁景区入口 · 购票进园</div>
+            <div class="t-desc">景区门票258元/人（含景区车）+ 骑马/马匹服务自选。入园后乘坐景区摆渡车至洛绒牛场。<br><strong>提前在官方APP预约入园时段，否则可能无票入园！</strong></div>
+            <div class="t-tip t-tip-warn">🎫 旺季票务紧张，请至少提前5天预约，票价约258元/人</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-purple" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">09:30</div>
+            <div class="t-title">洛绒牛场 <span class="alt-badge">▲ 4100m</span></div>
+            <div class="t-desc">开阔的高山草甸，三怙主雪山（仙乃日、央迈勇、夏诺多吉）倒映在草甸溪流中，是亚丁景区最具代表性的全景拍摄地。建议停留1–1.5小时拍摄。</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-purple" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">11:00</div>
+            <div class="t-title">徒步前往牛奶海 / 五色海 <span class="alt-badge">▲ 4700m</span></div>
+            <div class="t-desc">从洛绒牛场徒步约2–2.5小时上行至牛奶海（海拔4680m），湖水因矿物质呈牛奶白色，周围被雪山环抱，是整个川西最震撼的高山湖景之一。<br>体力好者可继续登上五色海（4700m），湖水呈多种颜色，景色更为壮观。<br><strong>注意：</strong>此段为全程体力消耗最大路段，高反药不可少。</div>
+            <div class="t-tip t-tip-warn">⚠️ 徒步节奏放慢，有头晕心慌请立即休息吸氧，不可强行</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-orange" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">14:00</div>
+            <div class="t-title">原路下山 · 自备午餐</div>
+            <div class="t-desc">牛奶海附近无餐饮，此时食用自带干粮补充能量（能量棒、压缩饼干、巧克力等）。下山速度可稍快，约1.5小时回到洛绒牛场。</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-purple" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">16:00</div>
+            <div class="t-title">冲古寺 · 珍珠海简览</div>
+            <div class="t-desc">从洛绒牛场乘景区车下到冲古寺区域，参观藏传佛教古寺，顺路观看冲古草甸和珍珠海全景。此段轻松，适合拍摄三圣山与寺庙的组合画面。</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-gold" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">18:00</div>
+            <div class="t-title">返回香格里拉镇 · 休整</div>
+            <div class="t-desc">今日徒步强度较大，回到住处后简单冲澡，充分休息。晚餐宜清淡，有助于恢复体力。</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- D7 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-num dc-yading"><div class="day-num-inner">D7</div>DAY</div>
+      <div class="day-title">
+        <h3>亚丁短线游 · 返回理塘</h3>
+        <div class="day-meta">
+          <span class="day-chip"><span class="dot" style="background:#8b5cf6;"></span>6月15日 周一</span>
+          <span class="day-chip"><span class="dot" style="background:#94a3b8;"></span>亚丁→理塘 约230km</span>
+          <span class="day-chip"><span class="dot" style="background:#f59e0b;"></span>驾驶约4小时</span>
+        </div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-gold" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">07:00</div>
+            <div class="t-title">早餐后整装出发（无需退房）</div>
+            <div class="t-desc">今天上午亚丁补拍短线，昨天未拍到的日出朝霞景色可在清晨补足。</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-purple" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">07:30</div>
+            <div class="t-title">亚丁短线：珍珠海 · 近距离仙乃日神山</div>
+            <div class="t-desc">短线约3–4小时，主要游览冲古寺草甸和珍珠海（海拔约3900m）。晨曦中的仙乃日神山金光闪耀，是绝佳拍摄时机。此段轻松，适合体力尚未完全恢复者。</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-gold" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">11:00</div>
+            <div class="t-title">退房 · 装车出发前往理塘</div>
+            <div class="t-desc">沿原路返回稻城后转G317国道北上前往理塘，里程约230km，山路驾驶约4小时。</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-orange" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">13:30</div>
+            <div class="t-title">途中午餐</div>
+            <div class="t-desc">在路边服务站或小镇简单用餐，保持清淡饮食，补充能量继续驾驶。</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-green" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">16:00</div>
+            <div class="t-title">抵达理塘 · 办理入住</div>
+            <div class="t-desc">理塘县城平均海拔4014m，"世界高城"之名名不虚传。入住县城精品酒店或客栈，放下行李稍作休整。</div>
+            <div class="t-tip t-tip-hotel">🏨 理塘当地精品客栈 | 参考价250–400元/晚</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-teal" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">17:00</div>
+            <div class="t-title">毛垭大草原 · 理塘格达活佛寺</div>
+            <div class="t-desc">毛垭大草原是川西著名的高原牧场，牦牛成群，远处雪山与草甸构成油画般景色。顺路参观理塘寺（长青春科尔寺），是康区著名的格鲁派寺院，黄昏时分僧侣诵经，氛围神秘庄严。</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-orange" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">19:00</div>
+            <div class="t-title">晚餐：当地川菜馆</div>
+            <div class="t-desc">理塘城内川菜馆料理偏家常，干锅、炒菜为主，价格实惠。理塘夜间星空极为壮观，晚餐后可户外仰望银河。</div>
+            <div class="t-tip t-tip-info">🌌 理塘光污染极少，天气晴朗时是观测银河的绝佳地点</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- D8 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-num dc-318"><div class="day-num-inner">D8</div>DAY</div>
+      <div class="day-title">
+        <h3>理塘 → 塔公草原 → 墨石公园 → 八美</h3>
+        <div class="day-meta">
+          <span class="day-chip"><span class="dot" style="background:#f59e0b;"></span>6月16日 周二</span>
+          <span class="day-chip"><span class="dot" style="background:#94a3b8;"></span>约200km · G318/S215</span>
+          <span class="day-chip"><span class="dot" style="background:#f59e0b;"></span>驾驶约4小时</span>
+        </div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-gold" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">07:30</div>
+            <div class="t-title">早餐后退房出发</div>
+            <div class="t-desc">今日里程适中，可相对从容出发。理塘出发后沿318国道一路向北，景色逐渐从高原草甸过渡到丛林溪谷。</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-green" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">09:30</div>
+            <div class="t-title">塔公草原 · 塔公寺</div>
+            <div class="t-desc">塔公草原是318国道最大最美的草原之一，海拔约3730m。草原上牧帐点点、牦牛悠闲，远处雅拉雪山银光闪耀。塔公寺（亦称"大金寺"）是康区著名寺庙，寺内供奉的自显文殊菩萨像据传与布达拉宫齐名。参观约1.5小时。</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-orange" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">12:00</div>
+            <div class="t-title">午餐：塔公镇</div>
+            <div class="t-desc">塔公镇内有数家藏餐和川菜馆，就近用餐。推荐牦牛肉包子或手抓肉。</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-teal" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">13:30</div>
+            <div class="t-title">雅拉雪山 · 远景观赏</div>
+            <div class="t-desc">康定情歌中"跑马溜溜的山"原型雅拉雪山（最高峰5820m），沿途可在观景台停车远眺，全景壮丽。</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-teal" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">15:00</div>
+            <div class="t-title">墨石公园</div>
+            <div class="t-desc">大地之诗般的地质奇观。黑色页岩在高原草甸间以各种形态堆叠矗立，形如巨幅石海，被誉为"东方魔鬼城"。6月草甸翠绿，黑色岩石与绿色草地形成强烈视觉反差，是川西最具艺术感的摄影圣地之一。参观约1.5小时。</div>
+            <div class="t-tip t-tip-info">🎫 门票约50元/人，近年人气旺，可能需要排队</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-gold" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">17:30</div>
+            <div class="t-title">抵达八美镇 · 办理入住</div>
+            <div class="t-desc">八美镇是丹巴和四姑娘山两个方向的交汇节点，补给齐全。入住当地精品酒店或藏式客栈。</div>
+            <div class="t-tip t-tip-hotel">🏨 八美/丹巴藏式客栈 | 参考价200–350元/晚</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-orange" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">19:00</div>
+            <div class="t-title">晚餐：当地藏餐或川菜</div>
+            <div class="t-desc">八美本地餐馆以家常川菜为主，价格实惠，可尝试当地特色腊肉和野菌炒制。</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- D9 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-num dc-318"><div class="day-num-inner">D9</div>DAY</div>
+      <div class="day-title">
+        <h3>甲居藏寨 → 丹巴 → 四姑娘山镇</h3>
+        <div class="day-meta">
+          <span class="day-chip"><span class="dot" style="background:#f59e0b;"></span>6月17日 周三</span>
+          <span class="day-chip"><span class="dot" style="background:#94a3b8;"></span>约160km · S211/S303</span>
+          <span class="day-chip"><span class="dot" style="background:#f59e0b;"></span>驾驶约4小时</span>
+        </div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-gold" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">07:00</div>
+            <div class="t-title">早餐后出发 · 前往丹巴甲居藏寨</div>
+            <div class="t-desc">八美至丹巴约1小时车程，沿途大渡河峡谷风光壮美。</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-green" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">08:30</div>
+            <div class="t-title">甲居藏寨（中国最美乡村之一）</div>
+            <div class="t-desc">被《中国国家地理》评为"中国最美乡村"之首。嘉绒藏族白色石砌碉楼从山脚沿山坡层叠而上，掩映于桃树、苹果树丛中，与远处雪山构成如诗如画的意境。<br>参观方式：从山脚驾车至第一观景台，可拍全景；也可步行下山逐层游览，感受藏寨真实生活。参观约2–3小时。</div>
+            <div class="t-tip t-tip-info">🎫 门票约50元/人，早晨光线最美，建议上午参观</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-orange" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">12:00</div>
+            <div class="t-title">午餐：丹巴县城</div>
+            <div class="t-desc">丹巴县城藏式特色农家餐馆提供烤全牦牛、藏式酥油茶、农家炒菜，价格亲民。推荐体验嘉绒藏族特色菜肴。</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-teal" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">13:30</div>
+            <div class="t-title">驾车前往四姑娘山镇 · 远观墨尔多神山</div>
+            <div class="t-desc">丹巴至四姑娘山镇约2.5小时山路。途中可在观景台远观墨尔多神山（藏族神山，海拔5105m），巨大山体气势磅礴。沿途小金河峡谷风景秀丽，注意驾驶安全。</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-gold" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">15:30</div>
+            <div class="t-title">抵达四姑娘山镇 · 办理入住</div>
+            <div class="t-desc">四姑娘山镇（日隆镇）海拔约3270m，被四姑娘山四座雪峰环抱（最高峰幺妹峰6250m）。入住当地精品酒店或客栈，景色极佳。</div>
+            <div class="t-tip t-tip-hotel">🏨 四姑娘山镇精品客栈 | 参考价250–400元/晚</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-teal" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">16:30</div>
+            <div class="t-title">四姑娘山镇基地散步 · 远眺雪山</div>
+            <div class="t-desc">傍晚时分镇内四座雪峰被阳光染成金红色，从镇子任何方向都可拍到极美雪山画面。在镇内咖啡馆小坐，欣赏雪山日落。</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-orange" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">19:00</div>
+            <div class="t-title">晚餐：客栈农家菜</div>
+            <div class="t-desc">镇内农家餐馆以当地土鸡、高山蔬菜、野菌为特色，味道鲜美，份量足，人均约60–80元。</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- D10 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-num dc-318"><div class="day-num-inner">D10</div>DAY</div>
+      <div class="day-title">
+        <h3>双桥沟 · 巴郎山 → 返回成都</h3>
+        <div class="day-meta">
+          <span class="day-chip"><span class="dot" style="background:#f59e0b;"></span>6月18日 周四</span>
+          <span class="day-chip"><span class="dot" style="background:#94a3b8;"></span>约180km · G247</span>
+          <span class="day-chip"><span class="dot" style="background:#f59e0b;"></span>驾驶约4小时</span>
+        </div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-gold" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">07:30</div>
+            <div class="t-title">丹巴早餐后出发，驶向四姑娘山</div>
+            <div class="t-desc">告别丹巴甲居藏寨，沿G247向南经小金县前往四姑娘山，全程约180km，山路约4小时。沿途大渡河峡谷壮丽，是整个环线最后一段高原驾驶。</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-teal" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">10:00</div>
+            <div class="t-title">小金县 · 加油补给</div>
+            <div class="t-desc">在小金县加满油、采购补给，这是抵达四姑娘山前最后一个县城，可顺便用早午餐。</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-green" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">12:30</div>
+            <div class="t-title">抵达四姑娘山镇（日隆） · 入住</div>
+            <div class="t-desc">海拔3270m，仰望幺妹峰（6250m）巍峨壮观。下午轻松游逛镇区，购买景区门票，了解双桥沟和长坪沟的进入方式。今晚早休息，明日双桥沟全天深度游！</div>
+            <div class="t-tip t-tip-hotel">🏨 四姑娘山镇 | 参考价350–500元/晚（连住2晚）</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-orange" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">19:00</div>
+            <div class="t-title">晚餐：四姑娘山镇藏族餐厅</div>
+            <div class="t-desc">镇上藏族风味餐厅提供牦牛肉、土豆饭等实惠美食，为明日双桥沟蓄力。</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-orange" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">19:30</div>
+            <div class="t-title">晚餐：【玉林路小吃】或【东郊记忆文创餐厅】</div>
+            <div class="t-desc">高原8天后重返都市，可以酣畅淋漓地享用成都美食。玉林路小吃街串串香、冒菜、钵钵鸡一条街；东郊记忆文创园氛围感佳，有多种精致餐厅选择。</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       PHASE 4：收尾
+       ══════════════════════════════ -->
+  <div class="phase-divider">
+    <div class="phase-line"></div>
+    <div class="phase-label">🌸 第四阶段 · 四姑娘山双沟 + 成都还车返程</div>
+    <div class="phase-line"></div>
+  </div>
+
+  <!-- D11 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-num dc-return"><div class="day-num-inner">D11</div>DAY</div>
+      <div class="day-title">
+        <h3>四姑娘山双桥沟 · 巴郎山 → 成都</h3>
+        <div class="day-meta">
+          <span class="day-chip"><span class="dot" style="background:#06b6d4;"></span>6月19日 周五</span>
+          <span class="day-chip"><span class="dot" style="background:#94a3b8;"></span>四姑娘山→成都</span>
+          <span class="day-chip"><span class="dot" style="background:#10b981;"></span>双桥沟全天</span>
+        </div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-green" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">08:30</div>
+            <div class="t-title">双桥沟全天深度游（景区摆渡车）</div>
+            <div class="t-desc">全长34km，乘景区摆渡车纵深游览。央迈勇峰倒影湖、猫鼻梁观景台、阿妣山神牛池等核心景点一网打尽。初夏红衫林与雪山同框，被称为"最轻松最美的沟"。约3.5–4小时游览。<br><strong>票价：约135元/人（含景区摆渡车）。</strong></div>
+            <div class="t-tip t-tip-info">📸 建议早入园，光线好、游客少</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-orange" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">13:00</div>
+            <div class="t-title">午餐：四姑娘山镇餐厅</div>
+            <div class="t-desc">游览结束后在镇上午餐，推荐当地藏族风味餐厅。</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-teal" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">14:30</div>
+            <div class="t-title">休整 · 为明日长坪沟晨游做准备</div>
+            <div class="t-desc">下午在镇上漫步，欣赏四姑娘山主峰（幺妹峰）轮廓，早些休息为D12清晨长坪沟蓄力。</div>
+            <div class="t-tip t-tip-hotel">🏨 连住四姑娘山镇（第2晚）</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-teal" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">14:00</div>
+            <div class="t-title">自由活动 · 购买手信</div>
+            <div class="t-desc">可前往太古里或IFS购物，或逛春熙路周边。特色伴手礼推荐：郫县豆瓣、川茶、麻辣零食、藏区手工艺品等。</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-orange" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">18:30</div>
+            <div class="t-title">告别晚宴</div>
+            <div class="t-desc">在四姑娘山镇享用晚餐，回味川西9天的精彩旅程，期待明日清晨长坪沟的最后惊喜。<strong>早点休息，明天7:30开园即进长坪沟！</strong></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- D12 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-num dc-return"><div class="day-num-inner">D12</div>DAY</div>
+      <div class="day-title">
+        <h3>四姑娘山长坪沟晨游 → 成都还车 · 飞返青岛</h3>
+        <div class="day-meta">
+          <span class="day-chip"><span class="dot" style="background:#06b6d4;"></span>6月20日 周六</span>
+          <span class="day-chip"><span class="dot" style="background:#94a3b8;"></span>长坪沟→成都还车→青岛</span>
+        </div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-green" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">07:30</div>
+            <div class="t-title">🏔️ 长坪沟清晨深度游（开园即入）</div>
+            <div class="t-desc">长坪沟是直面幺妹峰（四姑娘山主峰）的最佳位置。进入方式可骑马或沿木栈道徒步，全长约14km。清晨阳光洒在雪山尖，栈道空无一人，是整个行程中最静谧的时刻。重点：喇嘛庙、老樟树瀑布、幺妹峰近景。</div>
+            <div class="t-tip t-tip-info">📸 清晨光线最美，赶在游客涌入前独享东方阿尔卑斯</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-gold" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">11:00</div>
+            <div class="t-title">出景区 · 退房 · 启程回成都</div>
+            <div class="t-desc">上午11点左右出长坪沟景区，退房后立即出发。沿S303翻越巴郎山垭口（4487m），穿过卧龙自然保护区，经都江堰上成都高速，全程约3.5–4小时，预计下午3:30–4:30抵达成都。</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-teal" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">15:30</div>
+            <div class="t-title">抵达成都 · 办理还车手续</div>
+            <div class="t-desc">前往成都东站停车场或双流机场租车门店，检查车辆状况、还车、结算费用。预留1小时完成手续。<strong>全程同地取还，无异地费！</strong></div>
+            <div class="t-tip t-tip-warn">🚗 还车前彻底检查车辆，提前拍照对比取车时记录，避免纠纷</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div style="width:52px;flex-shrink:0;padding-top:2px;">
+            <div class="t-dot dot-red" style="left:17px;"></div>
+          </div>
+          <div class="t-content">
+            <div class="t-time-label">傍晚/晚上</div>
+            <div class="t-title">成都双流/天府机场 → 青岛胶东机场 · 返程</div>
+            <div class="t-desc">根据航班时刻前往机场，建议选择18:00后的航班预留充足时间。成都至青岛飞行约2.5小时，满载而归！</div>
+            <div class="t-tip t-tip-info">✈️ 圆满收官！12天、2500+公里、最高4700米，川渝无憾大环线完成！</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 费用清单 -->
+  <div class="section-header" style="margin-top:48px;">
+    <div class="section-icon" style="background:rgba(200,169,110,0.15);">💰</div>
+    <div>
+      <h2>费用估算清单</h2>
+      <p>12天11夜 · 参考总费用约 19,813 元（所有数字均为参考价，以实际为准）</p>
+    </div>
+  </div>
+
+  <div class="cost-grid">
+    <div class="cost-item">
+      <div class="cost-cat">✈️ 青岛↔重庆机票（2人）</div>
+      <div class="cost-amt">1,600元</div>
+      <div class="cost-detail">按800元/人估算</div>
+    </div>
+    <div class="cost-item">
+      <div class="cost-cat">🚗 租车费（10天·成都取还）</div>
+      <div class="cost-amt">3,500元</div>
+      <div class="cost-detail">SUV，约350元/天，无异地费</div>
+    </div>
+    <div class="cost-item">
+      <div class="cost-cat">🚄 重庆→成都高铁（2人）</div>
+      <div class="cost-amt">200元</div>
+      <div class="cost-detail">约100元/人，D3单程</div>
+    </div>
+    <div class="cost-item">
+      <div class="cost-cat">⛽ 燃油费（全程约2500km）</div>
+      <div class="cost-amt">1,600元</div>
+      <div class="cost-detail">0.65元/km（高原油耗高）</div>
+    </div>
+    <div class="cost-item">
+      <div class="cost-cat">🛣️ 过路费</div>
+      <div class="cost-amt">600元</div>
+      <div class="cost-detail">成都出发318沿线（无重庆→成都段）</div>
+    </div>
+    <div class="cost-item">
+      <div class="cost-cat">🏨 酒店住宿（11晚）</div>
+      <div class="cost-amt">5,100元</div>
+      <div class="cost-detail">平均460元/晚</div>
+    </div>
+    <div class="cost-item">
+      <div class="cost-cat">🍽️ 餐饮（12天）</div>
+      <div class="cost-amt">4,200元</div>
+      <div class="cost-detail">约350元/天</div>
+    </div>
+    <div class="cost-item">
+      <div class="cost-cat">🎫 景点门票</div>
+      <div class="cost-amt">2,263元</div>
+      <div class="cost-detail">亚丁(258×2)+白公馆/渣滓洞+其他景区</div>
+    </div>
+    <div class="cost-item">
+      <div class="cost-cat">🎒 其他杂项</div>
+      <div class="cost-amt">1,000元</div>
+      <div class="cost-detail">氧气瓶、高反药、停车费、保险等</div>
+    </div>
+  </div>
+
+  <div class="cost-total">
+    <div>
+      <div class="cost-total-label">预估总费用</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">以上为参考价，实际费用因预订时间和个人消费习惯而有所差异</div>
+    </div>
+    <div class="cost-total-amt">19,813元</div>
+  </div>
+
+  <!-- 实用贴士 -->
+  <div class="section-header" style="margin-top:48px;">
+    <div class="section-icon" style="background:rgba(16,185,129,0.15);">📋</div>
+    <div>
+      <h2>出行必备贴士</h2>
+      <p>高原安全 · 天气穿搭 · 预订提醒</p>
+    </div>
+  </div>
+
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-icon">⛰️</div>
+      <div class="tip-title">高反预防</div>
+      <div class="tip-text">出发前一周开始服用红景天。随身备氧气瓶、葡萄糖、高原安、布洛芬。初到高原放慢节奏，避免剧烈运动，保证充足睡眠，清淡饮食，多补水。</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🌦️</div>
+      <div class="tip-title">6月天气与穿搭</div>
+      <div class="tip-text">重庆/成都：25–30°C，闷热多阵雨，穿棉麻透气衣物，必备雨具。高原地区：白天舒适可穿长袖，早晚急降需备冲锋衣/羽绒服；紫外线极强，防晒霜+墨镜+遮阳帽必备。</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🎫</div>
+      <div class="tip-title">提前预约事项</div>
+      <div class="tip-text">① 亚丁景区门票（至少提前5天）② 四姑娘山双沟门票（建议提前2天）③ 白公馆/渣滓洞（至少提前3天）④ 租车（越早越优惠，成都东站取还）⑤ 沿途酒店（6月高原旺季，尽早预订）</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🛣️</div>
+      <div class="tip-title">路况与安全</div>
+      <div class="tip-text">6月川西进入雨季，部分路段可能出现塌方、泥石流。出发前关注实时路况（推荐"318房车旅游"公众号），加满油后再出发，下载高德/百度离线地图。</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🍜</div>
+      <div class="tip-title">饮食建议</div>
+      <div class="tip-text">重庆/成都以麻辣为主，肠胃敏感者可选微辣。高原饮食宜清淡，避免过饱，备好肠胃药（如思密达）。318沿线藏餐为主，牦牛肉、酥油茶、糌粑是必尝体验。</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">📄</div>
+      <div class="tip-title">证件与必备物品</div>
+      <div class="tip-text">身份证、驾驶证、行驶证（随车）随身携带；建议手机充电宝2个；相机备用电池（高原低温耗电快）；小额现金（偏远地区网络支付有时不稳定）。</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div style="font-size:20px;margin-bottom:8px;">🗺️</div>
+  <div style="font-weight:700;color:#fff;margin-bottom:4px;">青岛 · 重庆 · 成都 · 318国道 12日深度游</div>
+  <div>2026年6月9日 — 6月20日 · 川渝人文 + 川藏风光 · 一路平安</div>
+</div>
+
+</body>
+</html>
